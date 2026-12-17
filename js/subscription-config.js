@@ -40,13 +40,11 @@
     paymentRoute: '/payment',
     plans,
     benefits: [
-      'Unlimited words per entry',
-      'Advanced journal formatting',
-      'Premium themes and customization',
-      'AI-powered insights',
-      'Mood analytics',
-      'PDF and Excel exports',
-      'PIN protection and multi-device sync'
+      'Exclusive themes and appearance customization',
+      'Devices Viewer',
+      'Unlimited AI Insights (subject to fair use)',
+      'Advanced formatting tools',
+      'Priority support'
     ]
   };
 })();

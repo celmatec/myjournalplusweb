@@ -3,168 +3,233 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MyJournal+ | Marketer</title>
+  <title>MyJournal+ Marketer — Referrals &amp; Growth</title>
+  <meta name="robots" content="noindex,follow">
+  <link rel="canonical" href="https://myjournalplus.com/marketer">
+  <meta name="theme-color" content="#7b6cff">
   <link rel="stylesheet" href="css/style.css" />
-
-<meta name="robots" content="noindex,follow">
-<link rel="canonical" href="https://myjournalplus.com/marketer">
+  <style>
+    :root {
+      --bg: #070b16;
+      --card: rgba(18, 24, 42, 0.92);
+      --border: rgba(255,255,255,0.08);
+      --muted: #94a3b8;
+      --text: #e8eefc;
+      --primary: #7b6cff;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --purple: #c4b5fd;
+    }
+    body { margin: 0; background: radial-gradient(circle at 10% 0%, rgba(123,108,255,.18), transparent 35%), var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; }
+    .header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.25rem; border-bottom: 1px solid var(--border); position: sticky; top: 0; backdrop-filter: blur(12px); background: rgba(7,11,22,.8); z-index: 20; }
+    .logo { font-weight: 800; }
+    .layout { display: grid; grid-template-columns: 220px 1fr; min-height: calc(100vh - 64px); }
+    .sidebar { padding: 1rem; border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: .35rem; }
+    .nav-btn { text-align: left; background: transparent; border: 1px solid transparent; color: var(--muted); padding: .7rem .9rem; border-radius: 10px; cursor: pointer; }
+    .nav-btn:hover, .nav-btn.active { background: rgba(123,108,255,.12); color: #fff; border-color: rgba(123,108,255,.25); }
+    .main { padding: 1.25rem; }
+    .tab-content.hidden { display: none !important; }
+    .space-y > * + * { margin-top: 1rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .85rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .85rem; }
+    .glass-card, .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 16px; }
+    .kpi { padding: 1rem 1.1rem; }
+    .kpi-label { font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+    .kpi-value { font-size: 1.5rem; font-weight: 800; margin-top: .25rem; }
+    .p-5 { padding: 1.25rem; }
+    .section-title { margin: 0 0 .75rem; font-size: 1rem; }
+    .text-muted { color: var(--muted); }
+    .text-xs { font-size: .8rem; }
+    .text-emerald { color: var(--emerald); }
+    .text-amber { color: var(--amber); }
+    .text-purple { color: var(--purple); }
+    .mt-2 { margin-top: .5rem; }
+    .mb-1 { margin-bottom: .25rem; }
+    .mb-2 { margin-bottom: .5rem; }
+    input, select, textarea { width: 100%; background: rgba(255,255,255,.04); border: 1px solid var(--border); color: #fff; border-radius: 10px; padding: .65rem .8rem; }
+    .btn { border: none; border-radius: 10px; padding: .55rem .9rem; cursor: pointer; font-weight: 600; }
+    .btn-primary { background: linear-gradient(135deg, #7b6cff, #5b50e6); color: #fff; }
+    .btn-ghost, .btn-sm { background: rgba(255,255,255,.06); color: #e8eefc; }
+    .progress-bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, #7b6cff, #4dd3ff); }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    th, td { text-align: left; padding: .65rem .4rem; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; }
+    .badge { display: inline-block; padding: .15rem .5rem; border-radius: 999px; font-size: .72rem; font-weight: 700; }
+    .badge-blue { background: rgba(77,211,255,.15); color: #7dd3fc; }
+    .badge-green { background: rgba(52,211,153,.15); color: #6ee7b7; }
+    .badge-amber { background: rgba(251,191,36,.15); color: #fcd34d; }
+    .consult-msg { padding: .75rem; border-radius: 12px; margin-bottom: .5rem; background: rgba(255,255,255,.04); }
+    .consult-msg.from-admin { border-left: 3px solid #7b6cff; }
+    .consult-msg.from-specialist { border-left: 3px solid #34d399; }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { flex-direction: row; flex-wrap: wrap; border-right: none; border-bottom: 1px solid var(--border); }
+      .grid-4, .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) { .grid-4, .grid-2 { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
-  <!-- Header -->
-  <header class="header glass">
+  <header class="header">
     <div class="logo">MyJournal+ Marketer</div>
     <div style="display:flex;align-items:center;gap:0.75rem">
-      <span class="text-muted" id="userName"></span>
-      <button class="btn btn-ghost btn-sm" id="logoutBtn">Sign Out</button>
+      <span class="text-muted text-xs" id="userName"></span>
+      <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">Sign Out</button>
     </div>
   </header>
 
   <div class="layout">
-    <!-- Sidebar -->
-    <nav class="sidebar">
-      <button class="nav-btn active" data-tab="overview">Overview</button>
-      <button class="nav-btn" data-tab="referrals">Referrals</button>
-      <button class="nav-btn" data-tab="earnings">Earnings</button>
-      <button class="nav-btn" data-tab="campaigns">Campaigns</button>
-      <button class="nav-btn" data-tab="resources">Resources</button>
-      <button class="nav-btn" data-tab="profile">Profile</button>
+    <nav class="sidebar" aria-label="Marketer">
+      <button class="nav-btn active" data-tab="overview" type="button">Overview</button>
+      <button class="nav-btn" data-tab="referrals" type="button">Referrals</button>
+      <button class="nav-btn" data-tab="progress" type="button">Progress</button>
+      <button class="nav-btn" data-tab="payouts" type="button">Payouts</button>
+      <button class="nav-btn" data-tab="resources" type="button">Resources</button>
+      <button class="nav-btn" data-tab="consult" type="button">Consult</button>
+      <button class="nav-btn" data-tab="profile" type="button">Profile</button>
     </nav>
 
-    <!-- Main -->
     <main class="main">
       <!-- OVERVIEW -->
       <div id="tab-overview" class="tab-content space-y">
         <div class="grid-4">
-          <div class="glass-card kpi">
-            <div class="kpi-label">Total Referrals</div>
-            <div class="kpi-value" id="kpiTotal">0</div>
-          </div>
-          <div class="glass-card kpi">
-            <div class="kpi-label">Qualified</div>
-            <div class="kpi-value text-emerald" id="kpiQualified">0</div>
-          </div>
-          <div class="glass-card kpi">
-            <div class="kpi-label">Pending $</div>
-            <div class="kpi-value text-amber" id="kpiPending">$0.00</div>
-          </div>
-          <div class="glass-card kpi">
-            <div class="kpi-label">Assigned Payout</div>
-            <div class="kpi-value text-purple" id="kpiAssigned">$0.00</div>
-          </div>
+          <div class="glass-card kpi"><div class="kpi-label">Total referrals</div><div class="kpi-value" id="kpiTotal">0</div></div>
+          <div class="glass-card kpi"><div class="kpi-label">Retained</div><div class="kpi-value text-emerald" id="kpiRetained">0</div></div>
+          <div class="glass-card kpi"><div class="kpi-label">Premium</div><div class="kpi-value text-purple" id="kpiPremium">0</div></div>
+          <div class="glass-card kpi"><div class="kpi-label">Earned</div><div class="kpi-value text-amber" id="kpiEarned">$0.00</div></div>
         </div>
 
-        <!-- Referral Link -->
         <div class="glass-card p-5">
-          <h3 class="section-title" style="margin-bottom:0.5rem">Your Referral Link</h3>
-          <div style="display:flex;gap:0.5rem">
-            <input type="text" id="refLink" readonly />
-            <button class="btn btn-primary btn-sm" id="copyBtn">Copy</button>
+          <h3 class="section-title">Your referral link</h3>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+            <input type="text" id="refLink" readonly aria-label="Referral link" />
+            <button class="btn btn-primary btn-sm" id="copyBtn" type="button">Copy link</button>
           </div>
           <p class="text-xs text-muted mt-2">Code: <span id="refCode" style="color:#c4b5fd;font-family:monospace"></span></p>
+          <p class="text-xs text-muted mt-2">Share this link for growth tracking. User-to-user Premium rewards (10 genuine retaining users) are managed in each user’s Settings; this dashboard is for marketer / growth attribution and commissions.</p>
         </div>
 
-        <!-- Milestone -->
-        <div class="glass-card p-5">
-          <h3 class="section-title">Milestone Progress</h3>
-          <div class="flex-between text-xs mb-2">
-            <span id="milestoneText">0 / 10 qualified</span>
-            <span id="milestonePct">0%</span>
+        <div class="grid-2">
+          <div class="glass-card p-5">
+            <h3 class="section-title">Link performance</h3>
+            <div class="grid-2">
+              <div><div class="text-xs text-muted">Clicks</div><strong id="linkClicks">0</strong></div>
+              <div><div class="text-xs text-muted">Signups</div><strong id="linkSignups">0</strong></div>
+              <div><div class="text-xs text-muted">Conversion</div><strong id="linkConv">—</strong></div>
+            </div>
           </div>
-          <div class="progress-bar">
-            <div class="progress-fill" id="milestoneBar" style="width:0%"></div>
-          </div>
-        </div>
-
-        <!-- 7-day chart -->
-        <div class="glass-card p-5">
-          <h3 class="section-title">7-Day Growth</h3>
-          <div class="chart-box">
-            <div class="chart-bars" id="chartBars"></div>
+          <div class="glass-card p-5">
+            <h3 class="section-title">7-day activity</h3>
+            <div id="chartBars" class="text-xs text-muted">Loading…</div>
           </div>
         </div>
       </div>
 
       <!-- REFERRALS -->
-      <div id="tab-referrals" class="tab-content hidden">
+      <div id="tab-referrals" class="tab-content hidden space-y">
         <div class="glass-card p-5">
-          <h3 class="section-title">Referral History</h3>
-          <div class="table-wrap">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:0.75rem">
+            <h3 class="section-title" style="margin:0">Referral history</h3>
+            <select id="refFilter" aria-label="Filter referrals" style="max-width:12rem">
+              <option value="all">All</option>
+              <option value="pending">Pending</option>
+              <option value="qualified">Qualified</option>
+              <option value="retained">Retained</option>
+              <option value="premium">Premium</option>
+            </select>
+          </div>
+          <div style="overflow-x:auto">
             <table>
               <thead>
-                <tr>
-                  <th>Email</th>
-                  <th>Status</th>
-                  <th>Premium</th>
-                  <th>Date</th>
-                  <th>Campaign</th>
-                </tr>
+                <tr><th>User</th><th>Status</th><th>Premium</th><th>Days</th><th>Joined</th></tr>
               </thead>
               <tbody id="referralsBody"></tbody>
             </table>
           </div>
+          <p class="text-xs text-muted mt-2">Only genuine users count. Self-referrals and fraud are rejected server-side.</p>
         </div>
       </div>
 
-      <!-- EARNINGS -->
-      <div id="tab-earnings" class="tab-content hidden space-y">
-        <div class="grid-2" style="grid-template-columns:1fr 1fr 1fr">
-          <div class="glass-card kpi">
-            <div class="kpi-label">Pending</div>
-            <div class="kpi-value text-amber" id="earnPending">$0.00</div>
+      <!-- PROGRESS -->
+      <div id="tab-progress" class="tab-content hidden space-y">
+        <div class="grid-2">
+          <div class="glass-card p-5">
+            <h3 class="section-title">Retention batches</h3>
+            <p class="text-xs text-muted mb-2"><span id="progRetainedCount">0</span> retained · <span id="retainedBatches">0 batches</span></p>
+            <div class="progress-bar"><div class="progress-fill" id="progRetainedBar"></div></div>
+            <p class="text-xs text-muted mt-2" id="progRetainedText">—</p>
+            <p class="text-xs mt-2" id="progRetainedEarned"></p>
+            <p class="text-xs text-muted mt-2" id="retainedHint">Retained ≈ qualified and active for at least 7 days.</p>
           </div>
-          <div class="glass-card kpi">
-            <div class="kpi-label">Paid</div>
-            <div class="kpi-value text-emerald" id="earnPaid">$0.00</div>
-          </div>
-          <div class="glass-card kpi">
-            <div class="kpi-label">Assigned by Admin</div>
-            <div class="kpi-value text-purple" id="earnAssigned">$0.00</div>
+          <div class="glass-card p-5">
+            <h3 class="section-title">Premium batches</h3>
+            <p class="text-xs text-muted mb-2"><span id="progPremiumCount">0</span> premium · <span id="premiumBatches">0 batches</span></p>
+            <div class="progress-bar"><div class="progress-fill" id="progPremiumBar"></div></div>
+            <p class="text-xs text-muted mt-2" id="progPremiumText">—</p>
+            <p class="text-xs mt-2" id="progPremiumEarned"></p>
+            <p class="text-xs text-muted mt-2" id="premiumHint">Premium conversions from your attributed referrals.</p>
           </div>
         </div>
-        <div class="glass-card p-5">
-          <h3 class="section-title">Commission History</h3>
-          <div id="commissionsList"></div>
+        <!-- compatibility aliases used by some renders -->
+        <div class="hidden" aria-hidden="true">
+          <div id="retainedBar"></div><div id="premiumBar"></div>
         </div>
       </div>
 
-      <!-- CAMPAIGNS -->
-      <div id="tab-campaigns" class="tab-content hidden">
+      <!-- PAYOUTS -->
+      <div id="tab-payouts" class="tab-content hidden space-y">
+        <div class="grid-4">
+          <div class="glass-card kpi"><div class="kpi-label">Pending</div><div class="kpi-value text-amber" id="payPending">$0.00</div></div>
+          <div class="glass-card kpi"><div class="kpi-label">Approved</div><div class="kpi-value text-purple" id="payApproved">$0.00</div></div>
+          <div class="glass-card kpi"><div class="kpi-label">Paid</div><div class="kpi-value text-emerald" id="payPaid">$0.00</div></div>
+        </div>
         <div class="glass-card p-5">
-          <h3 class="section-title">Your Campaigns</h3>
-          <div id="campaignsList" class="grid-2"></div>
+          <h3 class="section-title">Commission history</h3>
+          <div id="commissionsList" class="text-muted text-xs">No commissions yet.</div>
         </div>
       </div>
 
       <!-- RESOURCES -->
       <div id="tab-resources" class="tab-content hidden">
         <div class="glass-card p-5">
-          <h3 class="section-title">Marketing Resources</h3>
+          <h3 class="section-title">Marketing resources</h3>
           <div id="resourcesList" class="grid-2"></div>
+        </div>
+      </div>
+
+      <!-- CONSULT -->
+      <div id="tab-consult" class="tab-content hidden space-y">
+        <div class="glass-card p-5">
+          <h3 class="section-title">Consult admin</h3>
+          <div id="consultThread" style="max-height:280px;overflow:auto;margin-bottom:0.75rem"></div>
+          <div style="display:flex;gap:0.5rem">
+            <input id="consultInput" type="text" placeholder="Message admin about thresholds or payouts…" />
+            <button class="btn btn-primary" id="consultSend" type="button">Send</button>
+          </div>
         </div>
       </div>
 
       <!-- PROFILE -->
       <div id="tab-profile" class="tab-content hidden">
         <div class="glass-card p-5" style="max-width:28rem">
-          <h3 class="section-title">Marketer Profile</h3>
+          <h3 class="section-title">Marketer profile</h3>
           <div class="space-y text-muted">
-            <div><span class="text-xs">Display Name</span><br><strong id="profName" style="color:#fff"></strong></div>
+            <div><span class="text-xs">Display name</span><br><strong id="profName" style="color:#fff"></strong></div>
             <div><span class="text-xs">Email</span><br><strong id="profEmail" style="color:#fff"></strong></div>
-            <div><span class="text-xs">Referral Code</span><br><strong id="profCode" style="color:#c4b5fd;font-family:monospace"></strong></div>
+            <div><span class="text-xs">Referral code</span><br><strong id="profCode" style="color:#c4b5fd;font-family:monospace"></strong></div>
             <div><span class="text-xs">Status</span><br><strong id="profStatus" style="color:#fff;text-transform:capitalize"></strong></div>
-            <div><span class="text-xs">Commission Model</span><br><strong id="profModel" style="color:#fff;text-transform:capitalize"></strong></div>
           </div>
         </div>
       </div>
     </main>
   </div>
 
-  <!-- Firebase -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script src="js/firebase-config.js"></script>
   <script src="js/auth.js"></script>
-  <script src="js/marketer.js"></script>
+  <script src="js/specialist.js"></script>
 </body>
 </html>

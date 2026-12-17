@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MyJournal+ — Premium Payment</title>
-  <meta name="description" content="Choose a MyJournal+ Premium plan and pay securely with PayChangu or PayPal/card. Contact support@myjournalplus.com or WhatsApp +265 89 614 4664 for assistance or alternative payment options.">
+  <meta name="description" content="Choose a MyJournal+ Premium plan and pay securely with PayChangu or PayPal based on location and preference. Premium activates after server-side verification. Contact support@myjournalplus.com for help.">
   <meta name="theme-color" content="#7b6cff">
   
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -180,8 +180,9 @@
   <main class="confirm-page">
     <section class="premium-hero">
       <span class="premium-badge">✦ MyJournal+ Premium</span>
+      <p style="margin:10px 0 0;color:var(--text-muted);font-size:13px;max-width:520px;line-height:1.5;">Journaling is free for life. Premium is optional — unlock extra themes, Devices Viewer, unlimited AI Insights, advanced formatting and priority support.</p>
       <h1>Premium <span class="gradient-text">Payment</span></h1>
-      <p>Choose your plan and pay securely with PayChangu or PayPal. Eligible accounts may see a $0.99 first-month offer (once per account). Premium activates only after server-side verification.</p>
+      <p>Choose your plan and pay securely with PayChangu or PayPal, based on your location and preference. PayChangu supports TNM Mpamba, Airtel Money, cards and bank methods; PayPal supports PayPal balance and international cards. Eligible accounts may see a $0.99 first-month offer (once per account). Premium activates only after server-side verification. Failed or cancelled payments do not unlock Premium.</p>
     </section>
 
     <div class="confirm-card">
@@ -248,7 +249,7 @@
 
       <div class="security-note">
         <strong style="color:var(--success)">🔐 Secure</strong><br>
-        Payments are processed by PayChangu or PayPal. MyJournal+ never sees your mobile money PIN or card details.
+        Payments are processed securely by PayChangu or PayPal according to the method you choose. MyJournal+ never sees your mobile money PIN or full card details. Premium activates only after successful server-side verification — never from a client-side success URL alone.
       </div>
 
       <div class="help">
@@ -424,13 +425,22 @@
   }
 
   // ========== Start PayChangu ==========
+  let __paychanguInFlight = false;
   window.startPayChanguPayment = async function () {
+    if (__paychanguInFlight) return;
     const plan = selectedPlan();
+    const allowed = ['promo_monthly', 'monthly', 'yearly', 'lifetime'];
+    if (!plan || allowed.indexOf(plan) === -1) {
+      showStatus('error', 'Please select a valid Premium plan.');
+      return;
+    }
+    __paychanguInFlight = true;
     setLoading(true, 'paychangu');
     showStatus('info', 'Checking your account…');
 
     const token = await getIdToken();
     if (!token) {
+      __paychanguInFlight = false;
       setLoading(false, 'paychangu');
       showStatus('error', 'Please sign in first to upgrade.');
       setTimeout(() => { window.location.href = 'login'; }, 1500);
@@ -450,7 +460,7 @@
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.checkoutUrl || !data.txRef) {
         console.error('Create payment error:', data);
-        setLoading(false, 'paychangu');
+        __paychanguInFlight = false; setLoading(false, 'paychangu');
         showStatus('error', data.error || 'Could not start payment. Please try again.');
         return;
       }
@@ -460,7 +470,7 @@
       window.location.assign(data.checkoutUrl);
     } catch (e) {
       console.error(e);
-      setLoading(false, 'paychangu');
+      __paychanguInFlight = false; setLoading(false, 'paychangu');
       showStatus('error', 'Network error. Please check your connection and try again.');
     }
   };
@@ -582,7 +592,7 @@
 
     const token = await getIdToken();
     if (!token) {
-      setLoading(false, 'paychangu');
+      __paychanguInFlight = false; setLoading(false, 'paychangu');
       showStatus('error', 'Please sign in with the same account you used before paying.');
       return;
     }
@@ -607,12 +617,12 @@
       }
 
       console.log('Verify response:', data);
-      setLoading(false, 'paychangu');
+      __paychanguInFlight = false; setLoading(false, 'paychangu');
       // Do NOT say "Payment received" — that misleads users
       showStatus('error', data.message || data.error || ('Payment not confirmed yet. Premium was NOT activated. Reference: ' + tx));
     } catch (e) {
       console.error(e);
-      setLoading(false, 'paychangu');
+      __paychanguInFlight = false; setLoading(false, 'paychangu');
       showStatus('error', 'Could not verify payment. Premium was NOT activated. Reference: ' + tx);
     }
   }

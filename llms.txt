@@ -1,0 +1,73 @@
+# MyJournal+
+
+> MyJournal+ is a private digital journaling and personal documentation platform available on web, Android and Windows.
+
+Official website: https://myjournalplus.com/
+Support: support@myjournalplus.com
+Developer: Kelvin Manthalu under Celma Tech Foundation
+Organization: Celma Tech Foundation
+
+## What MyJournal+ is
+
+MyJournal+ helps people document their lives, maintain private digital diaries, record thoughts and experiences, track moods, organize memories, and reflect on personal growth. It is designed as a serious, privacy-conscious journaling solution rather than a generic notes app.
+
+## Platforms
+
+- Web application: https://myjournalplus.com/
+- Android application: download from https://myjournalplus.com/updates
+- Windows application: download from https://myjournalplus.com/updates
+- Progressive Web App (PWA) installation is supported where the browser allows it
+
+Users access the same account across supported platforms. Journal entries synchronize according to the existing application architecture.
+
+## Free lifetime access
+
+MyJournal+ can be used free for life. No mandatory subscription is required to continue journaling.
+
+Free plan includes:
+- Unlimited journal entries
+- PIN lock
+- Standard text formatting tools
+- Cross-device access with the same account
+- Journal synchronization across supported platforms
+- Private journal entries
+- Secure account access
+- Core journaling functionality
+- AI-assisted insights subject to free usage limits
+
+## Optional Premium
+
+Premium is an optional upgrade that enhances the experience. It is not required for ordinary journaling.
+
+Premium unlocks:
+- Additional themes and appearance customization
+- Devices Viewer
+- Unlimited AI Insights (subject to fair-use and abuse protections)
+- Advanced formatting tools
+- Priority support
+
+Payments are processed securely through PayChangu (TNM Mpamba, Airtel Money, cards and bank methods) or PayPal, based on location and preference. Premium activates after successful server-side payment verification.
+
+## Referral program
+
+Users can unlock one month of Premium by inviting 10 genuine users who become retaining users through their personal referral URL (available in Settings after sign-in). Only genuine, qualifying referrals count. Self-referrals and fraudulent activity are rejected. Rewards are applied server-side.
+
+## Key public pages
+
+- Home: https://myjournalplus.com/
+- About: https://myjournalplus.com/about
+- Updates & Downloads: https://myjournalplus.com/updates
+- Privacy Policy: https://myjournalplus.com/privacy
+- Terms & Conditions: https://myjournalplus.com/terms
+
+## Privacy posture
+
+Journal entries are private and are not publicly indexed. Account authentication, synchronization and optional AI-assisted features involve processing of user content as described in the Privacy Policy. Do not treat journal content as public data.
+
+## Contact
+
+support@myjournalplus.com
+
+## Optional full documentation
+
+See /llms-full.txt for a longer product summary suitable for citation.

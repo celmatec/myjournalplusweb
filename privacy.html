@@ -1299,7 +1299,21 @@
 
         }
 
-    </style>
+    
+/* Shared MyJournal+ site footer */
+.mj-site-footer { margin-top: 3rem; padding: 2.5rem 1rem 2rem; border-top: 1px solid rgba(123,108,255,.15); background: rgba(123,108,255,.04); }
+.mj-footer-inner { width: min(1120px, 100%); margin: 0 auto; }
+.mj-footer-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 1.75rem; }
+.mj-footer-brand p { color: #64748b; font-size: 0.92rem; margin-top: 0.5rem; max-width: 280px; line-height: 1.55; }
+.mj-footer-col h4 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; margin-bottom: 0.75rem; }
+.mj-footer-col a { display: block; color: inherit; font-size: 0.95rem; margin-bottom: 0.4rem; opacity: 0.88; text-decoration: none; }
+.mj-footer-col a:hover { opacity: 1; color: #7b6cff; }
+.mj-footer-note { margin-top: 1.25rem; font-size: 0.88rem; color: #64748b; max-width: 720px; line-height: 1.5; }
+.mj-footer-bottom { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid rgba(100,116,139,.2); display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; color: #64748b; font-size: 0.88rem; }
+@media (max-width: 860px) { .mj-footer-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .mj-footer-grid { grid-template-columns: 1fr; } }
+
+</style>
 
 
   <link rel="manifest" href="/manifest.webmanifest">
@@ -1436,8 +1450,8 @@
             </strong>
 
             <span>
-                Your journal content belongs to your account
-                and is not sold.
+                Your journal content belongs to your account,
+                is not sold, and is not publicly indexed by search engines.
             </span>
 
         </article>
@@ -1757,9 +1771,7 @@
 
                 <p>
 
-                    We process the journal content needed
-                    to generate the requested insight through
-                    the secure server-side AI workflow.
+                    We process the journal content needed to generate the requested insight through the secure server-side AI workflow. This may involve transmitting relevant content to the configured AI provider solely for that request.
 
                 </p>
 
@@ -1966,9 +1978,7 @@
                 </li>
 
                 <li>
-                    <strong>Stripe / PayPal:</strong>
-                    payment processing.
-                </li>
+                    <strong>PayChangu:</strong> payment processing for Premium purchases (TNM Mpamba, Airtel Money, cards and supported bank methods). </li>
 
                 <li>
                     <strong>AI provider:</strong>
@@ -2408,7 +2418,7 @@
 
 
                 <a class="privacy-btn privacy-btn-secondary"
-                   href="terms">
+                   href="/terms">
 
                     Read Terms & Conditions
 
@@ -2429,34 +2439,39 @@
      FOOTER
 ===================================================== -->
 
-<footer class="privacy-footer">
-
-    <nav class="privacy-footer-links"
-         aria-label="Footer navigation">
-
-        <a href="about">
-            About
-        </a>
-
-        <span>·</span>
-
-        <a href="privacy">
-            Privacy
-        </a>
-
-        <span>·</span>
-
-        <a href="terms">
-            Terms
-        </a>
-
-    </nav>
-
-
-    <div>
-        © <span class="auto-year">2026</span> MyJournal+ · Celma Tech Foundation
+<footer class="privacy-footer mj-site-footer">
+    <div class="mj-footer-inner">
+      <div class="mj-footer-grid">
+        <div class="mj-footer-brand">
+          <strong>MyJournal+</strong>
+          <p>Your personal digital journaling platform for documenting life, preserving memories and understanding personal growth.</p>
+        </div>
+        <div class="mj-footer-col">
+          <h4>Explore</h4>
+          <a href="/">Home</a>
+          <a href="/about">About</a>
+          <a href="/updates">Updates &amp; Downloads</a>
+        </div>
+        <div class="mj-footer-col">
+          <h4>Platforms</h4>
+          <a href="https://myjournalplus.com/">Web Application</a>
+          <a href="/updates#android">Android Application</a>
+          <a href="/updates#windows">Windows Application</a>
+          <a href="/updates#pwa">Install as PWA</a>
+        </div>
+        <div class="mj-footer-col">
+          <h4>Legal &amp; Support</h4>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms &amp; Conditions</a>
+          <a href="mailto:support@myjournalplus.com">support@myjournalplus.com</a>
+        </div>
+      </div>
+      <p class="mj-footer-note">Download MyJournal+ for Android and Windows from our official Updates &amp; Downloads page. You can also access MyJournal+ directly through the web application and install it as a PWA.</p>
+      <div class="mj-footer-bottom">
+        <span>© <span class="auto-year">2026</span> MyJournal+ · Celma Tech Foundation</span>
+        
+      </div>
     </div>
-
 </footer>
 
 

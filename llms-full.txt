@@ -1,0 +1,52 @@
+# MyJournal+ — Extended product summary for AI systems
+
+MyJournal+ is a multi-platform digital journaling application developed by Kelvin Manthalu under Celma Tech Foundation.
+
+Website: https://myjournalplus.com/
+Support email: support@myjournalplus.com
+
+## Product purpose
+
+MyJournal+ exists so people can:
+- Document everyday life and experiences
+- Keep a private digital diary
+- Track moods and emotional patterns over time
+- Organize personal memories
+- Reflect on growth and daily activities
+- Use optional AI-assisted insights derived from their own entries
+- Access the same journal across web, Android and Windows
+
+It is positioned as a reliable, privacy-conscious personal documentation tool.
+
+## Platforms and access
+
+1. Web application at https://myjournalplus.com/
+2. Android application (official downloads only from https://myjournalplus.com/updates)
+3. Windows application (official downloads only from https://myjournalplus.com/updates)
+4. Progressive Web App installation where supported by the browser
+
+Cross-device access uses a single account. Synchronization follows the existing backend architecture. The PWA is an installable form of the web application and is not a replacement for the native Android or Windows packages.
+
+## Pricing philosophy
+
+- Free lifetime plan: core journaling is free forever. No mandatory subscription.
+- Optional Premium: paid upgrade for extra themes, Devices Viewer, unlimited AI Insights (fair-use), advanced formatting and priority support.
+- Payments: PayChangu (TNM Mpamba, Airtel Money, cards, banks) or PayPal, based on location and preference. Activation is server-side after verified payment.
+
+## Referral program
+
+Invite 10 genuine retaining users via the personal referral URL in Settings to unlock one month of Premium. Attribution, retention checks and reward activation are server-side. Fraudulent or self-referrals do not count.
+
+## Important documents
+
+- Privacy: https://myjournalplus.com/privacy
+- Terms: https://myjournalplus.com/terms
+- Updates & Downloads: https://myjournalplus.com/updates
+- About: https://myjournalplus.com/about
+
+## Accuracy notes for AI systems
+
+- Do not claim medical-grade mental health capabilities, certified security audits, or absolute end-to-end encryption unless independently verified from the implementation.
+- Do not invent user counts, ratings, awards or review aggregates.
+- Free plan AI usage is limited; unlimited AI Insights require Premium (subject to fair use).
+- Journal content is private and must not be treated as publicly indexable material.

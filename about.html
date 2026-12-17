@@ -563,28 +563,43 @@
             }
         }
 
-    </style>
+    
+/* Shared MyJournal+ site footer */
+.mj-site-footer { margin-top: 3rem; padding: 2.5rem 1rem 2rem; border-top: 1px solid rgba(123,108,255,.15); background: rgba(123,108,255,.04); color: inherit; }
+.mj-footer-inner { width: min(1120px, 100%); margin: 0 auto; }
+.mj-footer-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 1.75rem; }
+.mj-footer-brand strong { font-size: 1.1rem; }
+.mj-footer-brand p { color: #64748b; font-size: 0.92rem; margin-top: 0.5rem; max-width: 280px; line-height: 1.55; }
+.mj-footer-col h4 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; margin-bottom: 0.75rem; font-weight: 600; }
+.mj-footer-col a { display: block; color: inherit; font-size: 0.95rem; margin-bottom: 0.4rem; opacity: 0.88; text-decoration: none; }
+.mj-footer-col a:hover { opacity: 1; color: #7b6cff; }
+.mj-footer-note { margin-top: 1.25rem; font-size: 0.88rem; color: #64748b; max-width: 720px; line-height: 1.5; }
+.mj-footer-bottom { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid rgba(100,116,139,.2); display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; color: #64748b; font-size: 0.88rem; }
+@media (max-width: 860px) { .mj-footer-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .mj-footer-grid { grid-template-columns: 1fr; } }
+
+</style>
 
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#7b6cff">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="/icons/icon-192.png">
-  <title>About MyJournal+ — Digital Journaling & Personal Growth</title>
-  <meta name="description" content="Learn about MyJournal+, its privacy-first approach, digital journaling features, and the people behind the product.">
+  <title>About MyJournal+ — Private Journaling on Every Device</title>
+  <meta name="description" content="MyJournal+ is a private digital journaling platform. Free for life on web, Android and Windows, with optional Premium. Built under Celma Tech Foundation.">
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
   <meta name="author" content="Kelvin Manthalu">
   <link rel="canonical" href="https://myjournalplus.com/about">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://myjournalplus.com/about">
-  <meta property="og:title" content="About MyJournal+ — Digital Journaling & Personal Growth">
-  <meta property="og:description" content="Learn about MyJournal+, its privacy-first approach, digital journaling features, and the people behind the product.">
+  <meta property="og:title" content="About MyJournal+ — Private Digital Journaling on Web, Android & Windows">
+  <meta property="og:description" content="MyJournal+ is a private digital journaling platform. Free for life on web, Android and Windows, with optional Premium. Built under Celma Tech Foundation.">
   <meta property="og:image" content="https://myjournalplus.com/logo.png">
   <meta property="og:site_name" content="MyJournal+">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="About MyJournal+ — Digital Journaling & Personal Growth">
-  <meta name="twitter:description" content="Learn about MyJournal+, its privacy-first approach, digital journaling features, and the people behind the product.">
+  <meta name="twitter:title" content="About MyJournal+ — Private Digital Journaling on Web, Android & Windows">
+  <meta name="twitter:description" content="MyJournal+ is a private digital journaling platform. Free for life on web, Android and Windows, with optional Premium. Built under Celma Tech Foundation.">
   <meta name="twitter:image" content="https://myjournalplus.com/logo.png">
 
 <!-- MyJournal+ SEO JSON-LD -->
@@ -596,8 +611,8 @@
       "@context": "https://schema.org",
       "@type": "WebPage",
       "url": "https://myjournalplus.com/about",
-      "name": "About MyJournal+ — Digital Journaling & Personal Growth",
-      "description": "Learn about MyJournal+, its privacy-first approach, digital journaling features, and the people behind the product.",
+      "name": "About MyJournal+ — Private Digital Journaling on Web, Android & Windows",
+      "description": "MyJournal+ is a private digital journaling platform. Free for life on web, Android and Windows, with optional Premium. Built under Celma Tech Foundation.",
       "isPartOf": {
         "@type": "WebSite",
         "name": "MyJournal+",
@@ -658,8 +673,8 @@
                 </h1>
 
                 <p class="about-tagline">
-                    Daily reflection, private by design —
-                    with advanced analytics and AI-powered insights.
+                    Your life, documented. Your memories, preserved —
+                    free for life on web, Android and Windows.
                 </p>
 
             </header>
@@ -672,446 +687,271 @@
             <article class="about-card">
 
                 <!-- INTRODUCTION -->
-
                 <section class="about-section">
-
-                    <span class="section-label">
-                        Our Story
-                    </span>
-
-                    <h2>
-                        A better place to reflect.
-                    </h2>
-
+                    <span class="section-label">What MyJournal+ is</span>
+                    <h2>A private digital journaling platform for real life.</h2>
                     <p>
-                        MyJournal+ is a calm, private space designed
-                        to help you reflect consistently. Since its
-                        first release, the app has matured from a
-                        simple journal into a lightweight but powerful
-                        personal reflection platform.
+                        MyJournal+ is a digital journaling and personal documentation platform
+                        developed under Celma Tech Foundation. It helps people document their lives,
+                        maintain private digital diaries, record thoughts and experiences, track moods,
+                        organize memories and reflect on personal growth.
                     </p>
-
                     <br>
-
                     <p>
-                        Your entries and mood records remain private
-                        to your account unless you explicitly export
-                        or share them.
+                        It is available across three platforms — <strong>web</strong>, <strong>Android</strong>
+                        and <strong>Windows</strong> — so you can access the same account and journal
+                        entries across the devices you already use.
                     </p>
-
+                    <br>
+                    <p>
+                        MyJournal+ is designed as a serious, reliable, privacy-conscious journaling
+                        solution rather than an ordinary notes application.
+                    </p>
                 </section>
 
-
-                <!-- =========================
-                     FEATURES
-                ========================== -->
-
+                <!-- WHY IT EXISTS -->
                 <section class="about-section">
+                    <span class="section-label">Why it exists</span>
+                    <h2>Your life deserves a place to be documented.</h2>
+                    <p>
+                        Everyday experiences, quiet reflections and emotional patterns are easy to lose
+                        in the noise of daily life. MyJournal+ exists to give you a calm, private space
+                        to capture what matters — without forcing a subscription just to keep writing.
+                    </p>
+                    <br>
+                    <p>
+                        The philosophy is simple: personal documentation should remain accessible,
+                        cross-device and respectful of privacy. Optional Premium enhances the experience
+                        for people who want more customization and advanced tools; it is never required
+                        for ordinary journaling.
+                    </p>
+                </section>
 
-                    <span class="section-label">
-                        Powerful Features
-                    </span>
-
-                    <h2>
-                        Everything you need to reflect and grow.
-                    </h2>
-
+                <!-- PLATFORMS -->
+                <section class="about-section">
+                    <span class="section-label">Platforms</span>
+                    <h2>Web, Android and Windows.</h2>
                     <div class="feature-grid">
-
                         <div class="feature-card">
-
-                            <div class="feature-icon">
-                                ✍
-                            </div>
-
-                            <h3>
-                                Rich Journal Entries
-                            </h3>
-
+                            <div class="feature-icon">🌐</div>
+                            <h3>Web Application</h3>
                             <p>
-                                Create beautiful entries with titles,
-                                formatting, tags and personalized
-                                entry themes.
+                                Use MyJournal+ directly at
+                                <a href="https://myjournalplus.com/">myjournalplus.com</a>.
+                                No install required. Works in modern browsers on phones, tablets and desktops.
                             </p>
-
                         </div>
-
-
                         <div class="feature-card">
-
-                            <div class="feature-icon">
-                                📱
-                            </div>
-
-                            <h3>
-                                Offline-First PWA
-                            </h3>
-
+                            <div class="feature-icon">📱</div>
+                            <h3>Android Application</h3>
                             <p>
-                                Write and change settings even when
-                                offline, with synchronization when
-                                you reconnect.
+                                A dedicated Android experience for journaling on the go, with PIN lock,
+                                mood tracking and account sync. Official downloads only from the
+                                <a href="/updates">Updates &amp; Downloads</a> page.
                             </p>
-
                         </div>
-
-
                         <div class="feature-card">
-
-                            <div class="feature-icon">
-                                😊
-                            </div>
-
-                            <h3>
-                                Mood Analytics
-                            </h3>
-
+                            <div class="feature-icon">💻</div>
+                            <h3>Windows Application</h3>
                             <p>
-                                Track moods with trends, distributions,
-                                calendar heatmaps and streaks to
-                                discover patterns over time.
+                                A native Windows experience for focused writing sessions, using the same
+                                account and synchronization as the web and Android apps.
                             </p>
-
                         </div>
-
-
                         <div class="feature-card">
-
-                            <div class="feature-icon">
-                                ✨
-                            </div>
-
-                            <h3>
-                                AI Insights
-                            </h3>
-
+                            <div class="feature-icon">⬇️</div>
+                            <h3>Progressive Web App</h3>
                             <p>
-                                Generate concise themes, suggested
-                                actions and tailored journaling prompts
-                                using a secure backend.
+                                Where your browser supports it, you can install MyJournal+ as a PWA.
+                                This is an install option for the web application — not a substitute for
+                                the dedicated Android or Windows apps.
                             </p>
-
                         </div>
-
-
-                        <div class="feature-card">
-
-                            <div class="feature-icon">
-                                🔐
-                            </div>
-
-                            <h3>
-                                PIN Protection
-                            </h3>
-
-                            <p>
-                                Protect your journal with a PIN and
-                                configurable automatic locking.
-                            </p>
-
-                        </div>
-
-
-                        <div class="feature-card">
-
-                            <div class="feature-icon">
-                                💻
-                            </div>
-
-                            <h3>
-                                Devices & Sessions
-                            </h3>
-
-                            <p>
-                                View recent sign-in devices and
-                                remotely log out other sessions.
-                            </p>
-
-                        </div>
-
-
-                        <div class="feature-card">
-
-                            <div class="feature-icon">
-                                🎨
-                            </div>
-
-                            <h3>
-                                Themes & Backgrounds
-                            </h3>
-
-                            <p>
-                                Personalize your experience with
-                                multiple themes and background styles.
-                            </p>
-
-                        </div>
-
-
-                        <div class="feature-card">
-
-                            <div class="feature-icon">
-                                📤
-                            </div>
-
-                            <h3>
-                                Export & Backup
-                            </h3>
-
-                            <p>
-                                Export journals and mood information
-                                to PDF and CSV for personal backup
-                                or sharing.
-                            </p>
-
-                        </div>
-
-
-                        <div class="feature-card">
-
-                            <div class="feature-icon">
-                                🔔
-                            </div>
-
-                            <h3>
-                                Notifications
-                            </h3>
-
-                            <p>
-                                Optional push notifications can remind
-                                you to journal and highlight insights.
-                            </p>
-
-                        </div>
-
-
-                        <div class="feature-card">
-
-                            <div class="feature-icon">
-                                🎁
-                            </div>
-
-                            <h3>
-                                Referral Rewards
-                            </h3>
-
-                            <p>
-                                Invite three friends through your
-                                referral link to unlock Premium.
-                            </p>
-
-                        </div>
-
-
-                        <div class="feature-card">
-
-                            <div class="feature-icon">
-                                ⚡
-                            </div>
-
-                            <h3>
-                                Improved Experience
-                            </h3>
-
-                            <p>
-                                Responsive layouts, keyboard-friendly
-                                interactions, accessible colors and
-                                thoughtful micro-interactions.
-                            </p>
-
-                        </div>
-
-
-                        <div class="feature-card">
-
-                            <div class="feature-icon">
-                                💳
-                            </div>
-
-                            <h3>
-                                Secure Payments
-                            </h3>
-
-                            <p>
-                                Premium payments are handled through
-                                secure checkout and verified before
-                                Premium access is granted.
-                            </p>
-
-                        </div>
-
                     </div>
-
                 </section>
 
-
-                <!-- =========================
-                     PRIVACY
-                ========================== -->
-
+                <!-- FREE + PREMIUM -->
                 <section class="about-section">
+                    <span class="section-label">Access</span>
+                    <h2>Free for life. Premium is optional.</h2>
+                    <p>
+                        <strong>Enjoy MyJournal+ free for life.</strong> No mandatory subscription is
+                        required to continue journaling.
+                    </p>
+                    <br>
+                    <p>The free plan includes:</p>
+                    <ul style="margin:12px 0 16px 20px; line-height:1.75;">
+                        <li>Unlimited journal entries</li>
+                        <li>PIN lock</li>
+                        <li>Standard text formatting tools</li>
+                        <li>Cross-device access using the same account</li>
+                        <li>Journal synchronization across supported platforms</li>
+                        <li>Private journal entries and secure account access</li>
+                        <li>AI-assisted insights subject to free usage limits</li>
+                    </ul>
+                    <p>
+                        <strong>Optional Premium</strong> unlocks additional themes and customization,
+                        Devices Viewer, unlimited AI Insights (subject to fair-use protections),
+                        advanced formatting tools and priority support. Premium enhances the experience;
+                        it is not required for ordinary journaling.
+                    </p>
+                    <br>
+                    <p>
+                        Payments are processed securely through PayChangu (TNM Mpamba, Airtel Money, cards and bank methods) or PayPal, based on location and preference. Premium activates after successful
+                        server-side verification.
+                    </p>
+                </section>
 
-                    <span class="section-label">
-                        Privacy
-                    </span>
-
-                    <div class="privacy-panel">
-
-                        <h2>
-                            Private by default.
-                        </h2>
-
-                        <p>
-                            Journaling is personal. MyJournal+ keeps
-                            your content private to your account and
-                            only uses third-party services where
-                            necessary for authentication, storage,
-                            AI processing and analytics.
-                        </p>
-
-                        <br>
-
-                        <p>
-                            We minimize what is shared and avoid
-                            sending identifiable content to third
-                            parties without your explicit consent.
-                            See our Privacy Policy for full details.
-                        </p>
-
+                <!-- FEATURES -->
+                <section class="about-section">
+                    <span class="section-label">Capabilities</span>
+                    <h2>Built for personal documentation.</h2>
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">✍</div>
+                            <h3>Private journaling</h3>
+                            <p>Capture daily experiences, reflections and memories in a private digital diary.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🌡</div>
+                            <h3>Mood tracking</h3>
+                            <p>Record emotional patterns over time to better understand your days and growth.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🔒</div>
+                            <h3>PIN lock</h3>
+                            <p>Add an extra layer of protection on supported devices for quick, private access.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">✨</div>
+                            <h3>AI-assisted insights</h3>
+                            <p>Optional insights drawn from your own entries. Free usage is limited; Premium unlocks higher limits under fair-use rules.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🔄</div>
+                            <h3>Cross-device sync</h3>
+                            <p>Sign in with the same account on web, Android and Windows to continue where you left off.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🎨</div>
+                            <h3>Themes &amp; formatting</h3>
+                            <p>Standard formatting on the free plan; Premium adds advanced tools and extra themes.</p>
+                        </div>
                     </div>
-
                 </section>
 
-
-                <!-- =========================
-                     WHO WE ARE
-                ========================== -->
-
+                <!-- PRIVACY -->
                 <section class="about-section">
-
-                    <span class="section-label">
-                        The Team
-                    </span>
-
-                    <h2>
-                        Built by Kelvin Manthalu under Celma Tech Foundation.
-                    </h2>
-
+                    <span class="section-label">Privacy</span>
+                    <h2>Your journal is private.</h2>
                     <p>
-                        MyJournal+ was developed by <strong>Kelvin Manthalu</strong> under <strong>Celma Tech Foundation</strong>,
-                        with a focus on privacy, clarity and thoughtful
-                        product design.
+                        Journal entries are private to your account and are not publicly indexed.
+                        Authentication, synchronization and optional AI-assisted features involve
+                        processing of user content as described in the
+                        <a href="/privacy">Privacy Policy</a>. We do not sell journal content.
                     </p>
-
+                    <br>
+                    <p>
+                        For the full picture of data collection, AI processing, payments and your rights,
+                        please read the Privacy Policy. Support and privacy requests:
+                        <a href="mailto:support@myjournalplus.com">support@myjournalplus.com</a>.
+                    </p>
                 </section>
 
-
-                <!-- =========================
-                     SUPPORT
-                ========================== -->
-
+                <!-- REFERRAL -->
                 <section class="about-section">
-
-                    <span class="section-label">
-                        Support
-                    </span>
-
-                    <h2>
-                        Have an idea or found a problem?
-                    </h2>
-
+                    <span class="section-label" id="referral">Referral</span>
+                    <h2>Share MyJournal+ and unlock Premium time.</h2>
                     <p>
-                        We value feedback. Suggestions, bug reports
-                        and feature ideas help us improve MyJournal+.
+                        Invite friends with your personal referral URL (available in Settings after you sign in).
+                        When 10 genuine users become retaining users through your link, you can unlock
+                        one month of Premium. Only genuine, qualifying referrals count. Self-referrals
+                        and fraudulent activity are rejected. Rewards are verified and applied server-side.
                     </p>
+                </section>
 
+                <!-- TEAM -->
+                <section class="about-section">
+                    <span class="section-label">Developer</span>
+                    <h2> under Celma Tech Foundation.</h2>
+                    <p>
+                        MyJournal+ is developed by <strong>Kelvin Manthalu</strong> under
+                        <strong>Celma Tech Foundation</strong>, with a focus on privacy, clarity,
+                        multi-platform access and continuous improvement.
+                    </p>
+                </section>
+
+                <!-- SUPPORT -->
+                <section class="about-section">
+                    <span class="section-label">Support</span>
+                    <h2>We're here to help.</h2>
+                    <p>
+                        Questions, feedback, bug reports and privacy requests are welcome.
+                    </p>
                     <div class="contact-panel">
-
                         <div>
-                            <strong>
-                                Contact & Support
-                            </strong>
-
-                            <p>
-                                Security inquiries, support and
-                                data-removal requests.
-                            </p>
+                            <strong>Contact &amp; Support</strong>
+                            <p>Email for support, security and data requests.</p>
                         </div>
-
-                        <a
-                            class="contact-email"
-                            href="mailto:support@myjournalplus.com">
-
+                        <a class="contact-email" href="mailto:support@myjournalplus.com">
                             support@myjournalplus.com
-
                         </a>
-
                     </div>
-
                 </section>
 
-
-                <!-- =========================
-                     ACTIONS
-                ========================== -->
-
+                <!-- ACTIONS -->
                 <div class="about-actions">
-
-                    <a
-                        href="login"
-                        class="about-btn about-btn-primary">
-
-                        ← Back to MyJournal+
-
+                    <a href="/" class="about-btn about-btn-primary">
+                        ← Back to Home
                     </a>
-
-                    <a
-                        href="/updates"
-                        class="about-btn about-btn-secondary"
-                        target="_blank"
-                        rel="noopener noreferrer">
-
-                        Download Android App
-
+                    <a href="/updates" class="about-btn about-btn-secondary">
+                        Updates &amp; Downloads
                     </a>
-
+                    <a href="/signup" class="about-btn about-btn-secondary">
+                        Start Journaling Free
+                    </a>
                 </div>
 
             </article>
 
 
-            <!-- =========================
-                 FOOTER
-            ========================== -->
+            
+<footer class="mj-site-footer">
+  <div class="mj-footer-inner">
+    <div class="mj-footer-grid">
+      <div class="mj-footer-brand">
+        <strong>MyJournal+</strong>
+        <p>Your personal digital journaling platform for documenting life, preserving memories and understanding personal growth.</p>
+      </div>
+      <div class="mj-footer-col">
+        <h4>Explore</h4>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/updates">Updates &amp; Downloads</a>
+        <a href="/#features">Features</a>
+      </div>
+      <div class="mj-footer-col">
+        <h4>Platforms</h4>
+        <a href="https://myjournalplus.com/">Web Application</a>
+        <a href="/updates#android">Android Application</a>
+        <a href="/updates#windows">Windows Application</a>
+        <a href="/updates#pwa">Install as PWA</a>
+      </div>
+      <div class="mj-footer-col">
+        <h4>Legal &amp; Support</h4>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms &amp; Conditions</a>
+        <a href="mailto:support@myjournalplus.com">support@myjournalplus.com</a>
+      </div>
+    </div>
+    <p class="mj-footer-note">Download MyJournal+ for Android and Windows from our official Updates &amp; Downloads page. You can also access MyJournal+ directly through the web application and install it as a PWA.</p>
+    <div class="mj-footer-bottom">
+      <span>© <span class="auto-year">2026</span> MyJournal+ · Celma Tech Foundation</span>
+      
+    </div>
+  </div>
+</footer>
 
-            <footer class="about-footer">
-
-                <nav class="footer-links"
-                   
-
-                    <a href="about">
-                        About
-                    </a>
-
-                    <span>·</span>
-
-                    <a href="terms">
-                        Terms
-                    </a>
-
-                    <span>·</span>
-
-                    <a href="privacy">
-                        Privacy
-                    </a>
-
-                </nav>
-
-                <div>
-                    © <span class="auto-year">2026</span> MyJournal+ — Developed by Kelvin Manthalu under Celma Tech Foundation
-                </div>
-
-            </footer>
 
         </div>
 

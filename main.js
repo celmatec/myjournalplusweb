@@ -302,40 +302,40 @@ function showError(x) {
 function ensurePremiumModal() {
   if (document.getElementById('mj-premium-overlay')) return;
   const subscription = getSubscriptionConfig();
-  const benefits = (subscription.benefits || []).map(b => `<li>${b}</li>`).join('');
-  const cards = (subscription.plans || []).map(plan => `
-      <article class="mj-plan-card${plan.highlight ? ' featured' : ''}" data-plan="${plan.id}">
-        ${plan.highlight ? '<div class="mj-plan-badge">Most Popular</div>' : ''}
-        <h4>${plan.label || plan.shortLabel || plan.id}</h4>
-        <div class="mj-plan-price">${plan.priceDisplay || ''}</div>
-        <p>${plan.note || ''}</p>
-      </article>
-    `).join('');
+  const benefits = (subscription.benefits || [
+    'Exclusive themes and customization',
+    'Devices Viewer',
+    'Unlimited AI Insights (fair use)',
+    'Advanced formatting tools',
+    'Priority support'
+  ]).map(b => `<li><span class="mj-prem-check" aria-hidden="true">✓</span><span>${b}</span></li>`).join('');
 
   const container = document.createElement('div');
   container.id = 'mj-premium-overlay';
   container.className = 'modal hidden';
-  container.style = 'display:none;align-items:center;justify-content:center;position:fixed;inset:0;z-index:99999;';
+  container.setAttribute('role', 'presentation');
+  container.style.cssText = 'display:none;align-items:center;justify-content:center;position:fixed;inset:0;z-index:99999;padding:16px;';
   container.innerHTML = `
-    <div class="modal-card small mj-premium-dialog" role="dialog" aria-modal="true">
-      <div class="mj-premium-head">
-        <h3 style="margin:0;color:var(--accent-2)">Unlock Premium — choose your plan</h3>
-        <button id="mj-premium-close" class="btn ghost" title="Close" type="button">×</button>
-      </div>
-      <p class="mj-premium-copy">
-        Unlock unlimited words per entry, advanced formatting, themes, AI insights, mood analytics, PDF/Excel export, and access to the premium Mood tracker.
+    <div class="modal-card mj-premium-dialog" role="dialog" aria-modal="true" aria-labelledby="mj-premium-title" aria-describedby="mj-premium-desc">
+      <button id="mj-premium-close" class="mj-premium-x" title="Close" type="button" aria-label="Close Premium dialog">×</button>
+      <div class="mj-premium-badge">Optional upgrade</div>
+      <h3 id="mj-premium-title" class="mj-premium-title">Unlock more with MyJournal+ Premium</h3>
+      <p id="mj-premium-desc" class="mj-premium-copy">
+        Your journaling journey is already free. Premium simply gives you more ways to personalize, organize and explore it.
       </p>
-      <div class="mj-plan-grid">
-        ${cards}
-      </div>
       <ul class="mj-premium-benefits">
         ${benefits}
       </ul>
-      <div class="mj-premium-actions">
-        <button id="mj-premium-back" class="btn" type="button">Back</button>
-        <a href="${getPaymentRoute()}" id="mj-go-payment" class="btn primary mj-go-payment-btn">Go to Payment Page</a>
+      <div class="mj-premium-pay-note">
+        <strong>Secure payment with PayChangu or PayPal</strong>
+        <span>PayChangu: TNM Mpamba · Airtel Money · Cards · Bank methods · PayPal / international cards available by preference and location</span>
+        <span class="mj-premium-pay-sub">Choose the option that works for you on the payment page. Premium activates after successful server-side verification. Failed or cancelled payments do not activate Premium.</span>
       </div>
-      <div id="mj-premium-footer" class="mj-premium-footer">You will be redirected to complete payment. Your account will upgrade automatically after verification.</div>
+      <div class="mj-premium-actions">
+        <a href="${getPaymentRoute()}" id="mj-go-payment" class="btn primary mj-go-payment-btn">Unlock Premium</a>
+        <button id="mj-premium-back" class="btn ghost mj-continue-free" type="button">Continue with Free</button>
+      </div>
+      <p class="mj-premium-footer">Free plan includes unlimited entries, PIN lock, standard formatting, cross-device access and core journaling — with no mandatory subscription.</p>
     </div>`;
   document.body.appendChild(container);
 
@@ -344,15 +344,35 @@ function ensurePremiumModal() {
   bindOnce($('#mj-go-payment'), 'click', (e) => {
     e.preventDefault();
     closePremiumModal();
+    try {
+      if (typeof gtag === 'function') gtag('event', 'premium_cta_click', { event_category: 'premium' });
+    } catch (_) {}
     window.location.href = getPaymentRoute();
   });
   bindOnce(container, 'click', (e) => { if (e.target === container) closePremiumModal(); });
+  // Escape key
+  if (!window.__mj_premium_esc) {
+    window.__mj_premium_esc = true;
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closePremiumModal();
+    });
+  }
 }
 
 function openPremiumModal() {
+  try {
+    if (typeof readCachedPremium === 'function' && readCachedPremium()) return;
+    if (document.documentElement.dataset.mjPremium === '1') return;
+  } catch (_) {}
   ensurePremiumModal();
   const ov = document.getElementById('mj-premium-overlay');
-  if (ov) { ov.style.display = 'flex'; ov.classList.remove('hidden'); }
+  if (ov) {
+    ov.style.display = 'flex';
+    ov.classList.remove('hidden');
+    try { if (typeof gtag === 'function') gtag('event', 'premium_popup_view', { event_category: 'premium' }); } catch (_) {}
+    const closeBtn = document.getElementById('mj-premium-close');
+    if (closeBtn) closeBtn.focus();
+  }
 }
 
 function closePremiumModal() {
@@ -2527,9 +2547,16 @@ function setupSettingsPage() {
       const refCountEl = document.getElementById('ref-count') || document.getElementById('referral-count');
       if (refCountEl) {
         const cnt = userProfile.referralCount || 0;
-        refCountEl.textContent = cnt + ' friends';
+        const TARGET = 10;
+        refCountEl.textContent = cnt + (cnt === 1 ? ' invite' : ' invites');
         const prog = document.getElementById('ref-progress');
-        if (prog) prog.textContent = cnt >= 3 ? '✓ Premium unlocked via referrals' : `(${cnt}/3 to unlock Premium)`;
+        if (prog) {
+          if (cnt >= TARGET) {
+            prog.textContent = 'Referral target reached — Premium reward is applied after server verification';
+          } else {
+            prog.textContent = `(${cnt}/${TARGET} genuine retaining users for 1 month of Premium)`;
+          }
+        }
       }
 
       // PIN lock mode select restore
